@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANDALERIA | Colección 2025</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Urbanist:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Urbanist', 'sans-serif'],
+                        serif: ['Cinzel Decorative', 'serif'],
+                    },
+                    colors: {
+                        manda: {
+                            primary: '#240b36', // Violeta Profundo
+                            accent: '#c31432', // Rojo Pasión
+                        }
+                    },
+                    animation: {
+                        'aurora': 'aurora 20s ease infinite',
+                        'levitate': 'levitate 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        aurora: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        levitate: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: .5 },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-dock {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .ethereal-bg {
+            background: linear-gradient(-45deg, #240b36, #c31432, #1e1b4b, #4a044e);
+            background-size: 400% 400%;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body
+    class="text-white font-sans min-h-[100dvh] ethereal-bg animate-aurora relative selection:bg-manda-accent selection:text-white flex flex-col">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute w-1 h-1 top-1/4 left-1/4 bg-white rounded-full opacity-50 blur-[1px] animate-pulse"></div>
+        <div class="absolute w-2 h-2 top-1/3 right-1/3 bg-white rounded-full opacity-30 blur-[2px] animate-pulse"
+            style="animation-delay: 2s"></div>
+        <div class="absolute w-1 h-1 bottom-1/4 left-1/2 bg-white rounded-full opacity-40 blur-[1px] animate-pulse"
+            style="animation-delay: 4s"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="pt-12 pb-8 px-6 text-center relative z-10">
+        <h1 class="text-4xl md:text-5xl font-serif font-bold mb-2 text-white drop-shadow-lg">Colección 2025</h1>
+        <p class="text-white/50 tracking-widest text-sm uppercase">Edición Limitada</p>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap justify-center gap-3 mt-8">
+            <button
+                class="filter-btn px-6 py-2 rounded-full bg-manda-accent text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-red-900/50 transition-transform hover:scale-105"
+                data-filter="all">
+                Todo
+            </button>
+            <button
+                class="filter-btn px-6 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider transition-all"
+                data-filter="small">
+                Pequeño Formato
+            </button>
+            <button
+                class="filter-btn px-6 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider transition-all"
+                data-filter="large">
+                Gran Formato
+            </button>
+        </div>
+    </header>
+
+    <!-- Gallery Grid -->
+    <main class="px-4 md:px-8 w-full mx-auto relative z-10 pb-32">
+        <div id="gallery-grid" class="columns-1 md:columns-3 gap-6 space-y-6">
+            <!-- Cards injected by JS -->
+        </div>
+    </main>
+
+    <!-- Floating Dock Nav -->
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 w-auto">
+        <div class="glass-dock rounded-full px-6 py-3 flex items-center gap-6 md:gap-8 transition-all hover:scale-105">
+            <a href="index.html" class="flex flex-col items-center group relative">
+                <div
+                    class="absolute -top-8 opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold tracking-widest text-white/80">
+                    INICIO</div>
+                <div
+                    class="p-3 rounded-full bg-white/5 hover:bg-white/20 transition-all duration-300 border border-transparent hover:border-white/20">
+                    <i class="fas fa-home text-lg text-white/80 group-hover:text-white"></i>
+                </div>
+            </a>
+
+            <a href="galeria.html" class="flex flex-col items-center group relative">
+                <div
+                    class="absolute -top-8 opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold tracking-widest text-white/80">
+                    GALERÍA</div>
+                <div class="p-3 rounded-full bg-manda-accent shadow-[0_0_15px_rgba(195,20,50,0.6)] transform scale-110">
+                    <i class="fas fa-palette text-lg text-white"></i>
+                </div>
+            </a>
+
+            <a href="contacto.html" class="flex flex-col items-center group relative">
+                <div
+                    class="absolute -top-8 opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold tracking-widest text-white/80">
+                    CONTACTO</div>
+                <div
+                    class="p-3 rounded-full bg-white/5 hover:bg-white/20 transition-all duration-300 border border-transparent hover:border-white/20">
+                    <i class="fas fa-heart text-lg text-white/80 group-hover:text-white"></i>
+                </div>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Purchase Modal -->
+    <div id="purchase-modal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-xl transition-opacity" onclick="closeModal()"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0 relative z-10">
+            <div
+                class="relative transform overflow-hidden rounded-2xl glass-panel text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-4xl bg-[#1a0b2e]">
+
+                <button type="button" class="absolute top-4 right-4 text-white/50 hover:text-white z-10"
+                    onclick="closeModal()">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+
+                <div class="flex flex-col md:flex-row">
+                    <!-- Image Preview -->
+                    <div class="w-full md:w-5/12 bg-black/40 p-8 flex items-center justify-center">
+                        <img id="modal-img" src="" alt="Obra"
+                            class="max-h-[300px] md:max-h-[400px] rounded shadow-2xl object-contain">
+                    </div>
+
+                    <!-- Form -->
+                    <div class="w-full md:w-7/12 p-8">
+                        <h3 class="text-3xl font-serif font-bold text-white mb-1" id="modal-title">Título</h3>
+                        <p class="text-xs text-manda-accent mb-6 uppercase tracking-widest font-bold"
+                            id="modal-collection">Colección</p>
+                        <div class="text-2xl font-bold text-white mb-6 border-b border-white/10 pb-4" id="modal-price">
+                            $0</div>
+
+                        <form id="order-form" class="space-y-4">
+                            <input type="hidden" id="hidden-name">
+                            <input type="hidden" id="hidden-price">
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label
+                                        class="block text-[10px] font-bold text-gray-400 mb-1 uppercase">Ciudad</label>
+                                    <input type="text" id="city" required
+                                        class="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-white focus:border-manda-accent outline-none transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-gray-400 mb-1 uppercase">País</label>
+                                    <input type="text" id="country" value="Colombia" required
+                                        class="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-white focus:border-manda-accent outline-none transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label
+                                        class="block text-[10px] font-bold text-gray-400 mb-1 uppercase">Acabado</label>
+                                    <select id="finish"
+                                        class="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-white focus:border-manda-accent outline-none [&>option]:bg-gray-900">
+                                        <option value="Lienzo (Solo tela)">Lienzo (Solo tela)</option>
+                                        <option value="Marco Madera">Marco Madera</option>
+                                        <option value="Vidrio Flotante">Vidrio Flotante</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-[10px] font-bold text-gray-400 mb-1 uppercase">Cantidad</label>
+                                    <input type="number" id="quantity" value="1" min="1"
+                                        class="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-white focus:border-manda-accent outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-gray-400 mb-1 uppercase">Dedicatoria /
+                                    Notas</label>
+                                <textarea id="notes" rows="2"
+                                    class="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-white focus:border-manda-accent outline-none"
+                                    placeholder="Escribe aquí..."></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-6 rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg mt-2 hover:shadow-green-500/30 transform hover:scale-[1.02]">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                                <span>Confirmar Pedido 📲</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
